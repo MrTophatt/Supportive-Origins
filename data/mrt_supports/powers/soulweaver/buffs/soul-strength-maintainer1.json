@@ -1,0 +1,21 @@
+{
+    "hidden": true,
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+        "type": "apoli:status_effect",
+        "effect": "mrt_supports:soulweaver/soul-strength-buff1",
+        "inverted": true
+    },
+    "entity_action": {
+        "type": "apoli:apply_effect",
+        "effect": {
+            "effect": "mrt_supports:soulweaver/soul-strength-buff1",
+            "duration": -1,
+            "amplifier": 0,
+            "is_ambient": true,
+            "show_particles": false,
+            "show_icon": true
+        }
+    }
+}

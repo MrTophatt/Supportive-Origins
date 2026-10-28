@@ -64,8 +64,132 @@
                 {
                     "type": "apoli:target_action",
                     "action": {
-                        "type": "apoli:execute_command",
-                        "command": "function mrt_supports:soulweaver/advancements/marked-for-trouble/hit"
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/advancements/marked-for-trouble/prepare"
+                            },
+                            {
+                                "type": "apoli:selector_action",
+                                "selector": "@a[tag=Supports.Soulweaver.Owner]",
+                                "bientity_condition": {
+                                    "type": "apoli:target_condition",
+                                    "condition": {
+                                        "type": "apoli:command",
+                                        "command": "execute if score @s Supports.SW.ID = $MarkedOwner SW.MarkOwner",
+                                        "comparison": "==",
+                                        "compare_to": 1
+                                    }
+                                },
+                                "bientity_action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                        {
+                                            "type": "apoli:if_else_list",
+                                            "actions": [
+                                                {
+                                                    "condition": {
+                                                        "type": "apoli:target_condition",
+                                                        "condition": {
+                                                            "type": "apoli:entity_set_size",
+                                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                                            "comparison": ">=",
+                                                            "compare_to": 5
+                                                        }
+                                                    },
+                                                    "action": {
+                                                        "type": "apoli:execute_command",
+                                                        "command": "scoreboard players set $MarkedRequired SW.AdvCount 6"
+                                                    }
+                                                },
+                                                {
+                                                    "condition": {
+                                                        "type": "apoli:target_condition",
+                                                        "condition": {
+                                                            "type": "apoli:entity_set_size",
+                                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                                            "comparison": "==",
+                                                            "compare_to": 4
+                                                        }
+                                                    },
+                                                    "action": {
+                                                        "type": "apoli:execute_command",
+                                                        "command": "scoreboard players set $MarkedRequired SW.AdvCount 5"
+                                                    }
+                                                },
+                                                {
+                                                    "condition": {
+                                                        "type": "apoli:target_condition",
+                                                        "condition": {
+                                                            "type": "apoli:entity_set_size",
+                                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                                            "comparison": "==",
+                                                            "compare_to": 3
+                                                        }
+                                                    },
+                                                    "action": {
+                                                        "type": "apoli:execute_command",
+                                                        "command": "scoreboard players set $MarkedRequired SW.AdvCount 4"
+                                                    }
+                                                },
+                                                {
+                                                    "condition": {
+                                                        "type": "apoli:target_condition",
+                                                        "condition": {
+                                                            "type": "apoli:entity_set_size",
+                                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                                            "comparison": "==",
+                                                            "compare_to": 2
+                                                        }
+                                                    },
+                                                    "action": {
+                                                        "type": "apoli:execute_command",
+                                                        "command": "scoreboard players set $MarkedRequired SW.AdvCount 3"
+                                                    }
+                                                },
+                                                {
+                                                    "condition": {
+                                                        "type": "apoli:target_condition",
+                                                        "condition": {
+                                                            "type": "apoli:entity_set_size",
+                                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                                            "comparison": "==",
+                                                            "compare_to": 1
+                                                        }
+                                                    },
+                                                    "action": {
+                                                        "type": "apoli:execute_command",
+                                                        "command": "scoreboard players set $MarkedRequired SW.AdvCount 2"
+                                                    }
+                                                }
+                                            ]
+                                        },
+                                        {
+                                            "type": "apoli:action_on_entity_set",
+                                            "set": "mrt_supports:soulweaver/link_linked-set",
+                                            "bientity_condition": {
+                                                "type": "apoli:target_condition",
+                                                "condition": {
+                                                    "type": "apoli:command",
+                                                    "command": "execute if score @s SW.MarkHitID = $MarkedID SW.MarkID",
+                                                    "comparison": "==",
+                                                    "compare_to": 1
+                                                }
+                                            },
+                                            "bientity_action": {
+                                                "type": "apoli:execute_command",
+                                                "command": "scoreboard players add $MarkedHits SW.AdvCount 1"
+                                            }
+                                        }
+                                    ]
+                                }
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/advancements/marked-for-trouble/finish"
+                            }
+                        ]
                     }
                 }
             ]

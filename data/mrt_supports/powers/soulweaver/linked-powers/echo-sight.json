@@ -34,6 +34,25 @@
             "actions": [
                 {
                     "type": "apoli:execute_command",
+                    "command": "tag @a[tag=Supports.Soulweaver.Adv.EchoExcluded] remove Supports.Soulweaver.Adv.EchoExcluded"
+                },
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "bientity_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "tag @s add Supports.Soulweaver.Adv.EchoExcluded"
+                        }
+                    }
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "tag @s add Supports.Soulweaver.Adv.EchoExcluded"
+                },
+                {
+                    "type": "apoli:execute_command",
                     "command": "function mrt_supports:soulweaver/advancements/echo-sight"
                 },
                 {
@@ -53,7 +72,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": ">=",
             "compare_to": 1
         }
@@ -81,7 +100,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": "==",
             "compare_to": 0
         }
@@ -110,6 +129,14 @@
                     }
                 },
                 {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:entity_type",
+                        "entity_type": "apoli:minion",
+                        "inverted": true
+                    }
+                },
+                {
                     "type": "apoli:actor_condition",
                     "condition": {
                         "type": "apoli:resource",
@@ -128,7 +155,7 @@
                                     "type": "apoli:actor_condition",
                                     "condition": {
                                         "type": "apoli:entity_set_size",
-                                        "set": "mrt_supports:soulweaver/link_stand-set",
+                                        "set": "mrt_supports:soulweaver/link_linked-set",
                                         "comparison": ">=",
                                         "compare_to": 5
                                     }
@@ -147,7 +174,7 @@
                                     "type": "apoli:actor_condition",
                                     "condition": {
                                         "type": "apoli:entity_set_size",
-                                        "set": "mrt_supports:soulweaver/link_stand-set",
+                                        "set": "mrt_supports:soulweaver/link_linked-set",
                                         "comparison": "==",
                                         "compare_to": 4
                                     }
@@ -166,7 +193,7 @@
                                     "type": "apoli:actor_condition",
                                     "condition": {
                                         "type": "apoli:entity_set_size",
-                                        "set": "mrt_supports:soulweaver/link_stand-set",
+                                        "set": "mrt_supports:soulweaver/link_linked-set",
                                         "comparison": "==",
                                         "compare_to": 3
                                     }
@@ -185,7 +212,7 @@
                                     "type": "apoli:actor_condition",
                                     "condition": {
                                         "type": "apoli:entity_set_size",
-                                        "set": "mrt_supports:soulweaver/link_stand-set",
+                                        "set": "mrt_supports:soulweaver/link_linked-set",
                                         "comparison": "==",
                                         "compare_to": 2
                                     }
@@ -204,7 +231,7 @@
                                     "type": "apoli:actor_condition",
                                     "condition": {
                                         "type": "apoli:entity_set_size",
-                                        "set": "mrt_supports:soulweaver/link_stand-set",
+                                        "set": "mrt_supports:soulweaver/link_linked-set",
                                         "comparison": "==",
                                         "compare_to": 1
                                     }

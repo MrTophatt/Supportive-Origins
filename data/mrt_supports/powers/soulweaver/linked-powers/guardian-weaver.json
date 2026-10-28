@@ -1,4 +1,4 @@
-{
+﻿{
     "name": "Guardian Weaver",
     "description": "You wrap a chosen soul in the promise you could not keep for yourself. Their wounds may be drawn through the weave to you, and your bond can save them from death.",
     "badges": [
@@ -35,51 +35,25 @@
             "type": "apoli:and",
             "actions": [
                 {
-                    "type": "apoli:execute_command",
-                    "command": "scoreboard players operation %t SW.GuardianID = %a Supports.SW.ID",
-                    "actor_selector": "%a",
-                    "target_selector": "%t"
-                },
-                {
                     "type": "apoli:target_action",
                     "action": {
                         "type": "apoli:and",
                         "actions": [
                             {
                                 "type": "apoli:execute_command",
-                                "command": "apoli:power grant @s mrt_supports:soulweaver/given/guarded-soul mrt_supports:guardian_weaver"
+                                "command": "function mrt_supports:soulweaver/glow-state/guardian"
                             },
                             {
                                 "type": "apoli:execute_command",
-                                "command": "tag @s add Supports.Soulweaver.Guarded"
+                                "command": "apoli:power grant @s mrt_supports:soulweaver/given/guarded-soul mrt_supports:guardian_weaver"
                             }
                         ]
                     }
                 }
             ]
-        },
-        "action_on_remove": {
-            "type": "apoli:target_action",
-            "action": {
-                "type": "apoli:and",
-                "actions": [
-                    {
-                        "type": "apoli:execute_command",
-                        "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
-                    },
-                    {
-                        "type": "apoli:execute_command",
-                        "command": "function mrt_supports:soulweaver/guardian/clear-guarded-soul"
-                    }
-                ]
-            }
         }
     },
 
-    "indicator-set": {
-        "type": "apoli:entity_set"
-    },
-    
     "save-cooldown": {
         "type": "apoli:cooldown",
         "cooldown": 72000,
@@ -89,6 +63,7 @@
             "bar_index": 6
         }
     },
+
     "select": {
         "type": "apoli:active_self",
         "entity_action": {
@@ -97,8 +72,11 @@
             "bientity_action": {
                 "type": "apoli:if_else",
                 "condition": {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power",
+                        "power": "mrt_supports:soulweaver/given/guarded-soul"
+                    }
                 },
                 "if_action": {
                     "type": "apoli:and",
@@ -115,6 +93,13 @@
                             "action": {
                                 "type": "apoli:execute_command",
                                 "command": "execute at @s run playsound minecraft:entity.allay.item_thrown player @a[distance=..24] ~ ~ ~ 0.8 0.75"
+                            }
+                        },
+                        {
+                            "type": "apoli:target_action",
+                            "action": {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
                             }
                         },
                         {
@@ -155,8 +140,20 @@
                                     "inverted": true
                                 },
                                 "bientity_action": {
-                                    "type": "apoli:remove_from_entity_set",
-                                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                                    "type": "apoli:and",
+                                    "actions": [
+                                        {
+                                            "type": "apoli:target_action",
+                                            "action": {
+                                                "type": "apoli:execute_command",
+                                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:remove_from_entity_set",
+                                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                                        }
+                                    ]
                                 }
                             }
                         },
@@ -210,7 +207,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 5
                 },
@@ -229,6 +226,7 @@
             ]
         }
     },
+
     "not-enough-links-message": {
         "type": "apoli:active_self",
         "entity_action": {
@@ -254,11 +252,12 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": "<",
             "compare_to": 5
         }
     },
+
     "cooldown-message": {
         "type": "apoli:active_self",
         "entity_action": {
@@ -287,7 +286,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 5
                 },
@@ -300,6 +299,7 @@
             ]
         }
     },
+
     "no-selection-message": {
         "type": "apoli:active_self",
         "entity_action": {
@@ -328,7 +328,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 5
                 },
@@ -347,44 +347,45 @@
             ]
         }
     },
+
     "maintain": {
         "type": "apoli:action_over_time",
         "interval": 1,
         "entity_action": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
-            "bientity_action": {
-                "type": "apoli:if_else",
-                "condition": {
-                    "type": "apoli:or",
-                    "conditions": [
-                        {
-                            "type": "apoli:in_entity_set",
-                            "set": "mrt_supports:soulweaver/link_linked-set",
-                            "inverted": true
-                        },
-                        {
-                            "type": "apoli:actor_condition",
-                            "condition": {
-                                "type": "apoli:entity_set_size",
-                                "set": "mrt_supports:soulweaver/link_stand-set",
-                                "comparison": "<",
-                                "compare_to": 5
-                            }
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "bientity_condition": {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/given/guarded-soul"
                         }
-                    ]
+                    },
+                    "bientity_action": {
+                        "type": "apoli:add_to_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    }
                 },
-                "if_action": {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
+                    "bientity_condition": {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/given/guarded-soul",
+                            "inverted": true
+                        }
+                    },
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    }
                 }
-            }
-        },
-        "condition": {
-            "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
-            "comparison": ">",
-            "compare_to": 0
+            ]
         }
     },
     "guarded-glow": {
@@ -398,7 +399,14 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian"
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -419,7 +427,14 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian"
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -428,68 +443,20 @@
             ]
         }
     },
-    "guarded-indicator-glow": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.0,
-        "green": 0.30,
-        "blue": 0.68,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                }
-            ]
-        }
-    },
-    "selected-guarded-indicator-glow": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.0,
-        "green": 0.72,
-        "blue": 0.90,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                }
-            ]
-        }
-    },
+
     "rescue-guarded-soul": {
         "type": "apoli:action_over_time",
         "interval": 1,
         "entity_action": {
             "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "bientity_action": {
                 "type": "apoli:if_else",
                 "condition": {
                     "type": "apoli:target_condition",
                     "condition": {
-                                        "type": "apoli:nbt",
-                                        "nbt": "{Tags:[\"Supports.Soulweaver.GuardianSaved\"]}"
+                        "type": "apoli:nbt",
+                        "nbt": "{Tags:[\"Supports.Soulweaver.GuardianSaved\"]}"
                     }
                 },
                 "if_action": {
@@ -601,33 +568,104 @@
                         }
                     ]
                 }
+            },
+            "bientity_condition": {
+                "type": "apoli:and",
+                "conditions": [
+                    {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/given/guarded-soul"
+                        }
+                    },
+                    {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:nbt",
+                            "nbt": "{Tags:[\"Supports.Soulweaver.GuardianSaved\"]}"
+                        }
+                    }
+                ]
             }
         }
     },
-    "cleanup": {
-        "type": "apoli:action_on_callback",
-        "entity_action_added": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
-            "bientity_action": {
-                "type": "apoli:remove_from_entity_set",
-                "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
-            }
-        },
-        "entity_action_removed": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
-            "bientity_action": {
-                "type": "apoli:remove_from_entity_set",
-                "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
-            }
-        },
-        "entity_action_lost": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
-            "bientity_action": {
-                "type": "apoli:remove_from_entity_set",
-                "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+
+    "indicator-set": {
+        "type": "apoli:entity_set"
+    },
+
+    "owner-death-cleanup": {
+        "type": "apoli:action_on_death",
+        "bientity_action": {
+            "type": "apoli:target_action",
+            "action": {
+                "type": "apoli:and",
+                "actions": [
+                    {
+                        "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/link_linked-set",
+                        "include_offline": true,
+                        "bientity_condition": {
+                            "type": "apoli:target_condition",
+                            "condition": {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/given/guarded-soul"
+                            }
+                        },
+                        "bientity_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                                    }
+                                },
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "function mrt_supports:soulweaver/glow-state/clear"
+                                    }
+                                },
+                                {
+                                    "type": "apoli:remove_from_entity_set",
+                                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                                }
+                            ]
+                        }
+                    },
+                    {
+                        "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
+                        "include_offline": true,
+                        "bientity_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                                    }
+                                },
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "function mrt_supports:soulweaver/glow-state/clear"
+                                    }
+                                },
+                                {
+                                    "type": "apoli:remove_from_entity_set",
+                                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                                }
+                            ]
+                        }
+                    }
+                ]
             }
         }
     }

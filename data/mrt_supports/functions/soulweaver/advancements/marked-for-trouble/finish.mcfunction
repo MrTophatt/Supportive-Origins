@@ -1,0 +1,1 @@
+execute if score $MarkedHits SW.AdvCount >= $MarkedRequired SW.AdvCount as @a[tag=Supports.Soulweaver.Owner] if score @s Supports.SW.ID = $MarkedOwner SW.MarkOwner run advancement grant @s only mrt_supports:soulweaver/marked_for_trouble complete

@@ -1,7 +1,4 @@
-# Exclude this Weaver and only this Weaver's linked souls, matching Echo Sight's glow targeting.
-tag @a[tag=Supports.Soulweaver.Adv.EchoExcluded] remove Supports.Soulweaver.Adv.EchoExcluded
-scoreboard players operation $EchoOwner Supports.SW.ID = @s Supports.SW.ID
-execute as @a[tag=Supports.Soulweaver.LinkedEntity] if score @s Supports.SW.ID = $EchoOwner Supports.SW.ID run tag @s add Supports.Soulweaver.Adv.EchoExcluded
+# Linked-set members and the Weaver are excluded by the power before this scan.
 tag @s add Supports.Soulweaver.Adv.EchoExcluded
 execute store result score @s SW.AdvEcho run apoli:resource get @s mrt_supports:soulweaver/link_counter
 scoreboard players set $EchoCount SW.AdvCount 0
@@ -21,4 +18,3 @@ execute if score @s SW.AdvEcho matches 5.. as @e[type=!minecraft:player,type=!#m
 execute if score $EchoCount SW.AdvCount matches 101.. run advancement grant @s only mrt_supports:soulweaver/seeing_double complete
 execute if score $EchoCount SW.AdvCount matches 0 run advancement grant @s only mrt_supports:soulweaver/where_is_everyone complete
 
-tag @a[tag=Supports.Soulweaver.Adv.EchoExcluded] remove Supports.Soulweaver.Adv.EchoExcluded

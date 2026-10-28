@@ -585,22 +585,40 @@
                     "type": "apoli:action_on_entity_set",
                     "set": "*:*_lantern-display-set",
                     "bientity_action": {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "kill @s"
-                        }
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-display-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
                     }
                 },
                 {
                     "type": "apoli:action_on_entity_set",
                     "set": "*:*_lantern-carrier-set",
                     "bientity_action": {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "kill @s"
-                        }
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-carrier-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
                     }
                 },
                 {
@@ -1252,52 +1270,6 @@
         }
     },
 
-    "stale-display-cleanup": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
-            "type": "apoli:and",
-            "actions": [
-                {
-                    "type": "apoli:execute_command",
-                    "command": "scoreboard players operation $LanternActiveGeneration SW.LanternGeneration = @s SW.LanternGeneration"
-                },
-                {
-                    "type": "apoli:action_on_entity_set",
-                    "set": "*:*_lantern-display-set",
-                    "bientity_action": {
-                        "type": "apoli:if_else",
-                        "condition": {
-                            "type": "apoli:target_condition",
-                            "condition": {
-                                "type": "apoli:command",
-                                "command": "execute if score @s SW.LanternGeneration = $LanternActiveGeneration SW.LanternGeneration",
-                                "comparison": "==",
-                                "compare_to": 1
-                            }
-                        },
-                        "if_action": {
-                            "type": "apoli:nothing"
-                        },
-                        "else_action": {
-                            "type": "apoli:target_action",
-                            "action": {
-                                "type": "apoli:execute_command",
-                                "command": "kill @s"
-                            }
-                        }
-                    }
-                }
-            ]
-        },
-        "condition": {
-            "type": "apoli:entity_set_size",
-            "set": "*:*_lantern-display-set",
-            "comparison": ">",
-            "compare_to": 0
-        }
-    },
-
     "face-player-yaw": {
         "type": "apoli:action_over_time",
         "interval": 1,
@@ -1449,33 +1421,129 @@
                     "type": "apoli:action_on_entity_set",
                     "set": "*:*_lantern-display-set",
                     "bientity_action": {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "kill @s"
-                        }
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-display-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
                     }
                 },
                 {
                     "type": "apoli:action_on_entity_set",
                     "set": "*:*_lantern-carrier-set",
                     "bientity_action": {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "kill @s"
-                        }
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-carrier-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
                     }
                 },
                 {
                     "type": "apoli:action_on_entity_set",
                     "set": "*:*_lantern-rest-target-set",
                     "bientity_action": {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "kill @s"
-                        }
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-rest-target-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "function mrt_supports:soulweaver/lantern/lifecycle/clear-owner-state"
+                }
+            ]
+        },
+        "entity_action_lost": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "*:*_lantern-display-set",
+                    "bientity_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-display-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "*:*_lantern-carrier-set",
+                    "bientity_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-carrier-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
+                    }
+                },
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "*:*_lantern-rest-target-set",
+                    "bientity_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:remove_from_entity_set",
+                                "set": "*:*_lantern-rest-target-set"
+                            },
+                            {
+                                "type": "apoli:target_action",
+                                "action": {
+                                    "type": "apoli:execute_command",
+                                    "command": "kill @s"
+                                }
+                            }
+                        ]
                     }
                 },
                 {

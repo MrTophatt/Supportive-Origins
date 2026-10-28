@@ -1,4 +1,4 @@
-{
+﻿{
     "type": "apoli:multiple",
     "guardian-sigil": {
         "type": "apoli:action_over_time",
@@ -6,6 +6,59 @@
         "entity_action": {
             "type": "apoli:execute_command",
             "command": "function mrt_supports:soulweaver/guardian/mark-particles"
+        }
+    },
+    "revoke-if-owner-offline": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "entity_action": {
+            "type": "apoli:action_on_entity_set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
+            "iterate": "owners",
+            "include_offline": true,
+            "bientity_condition": {
+                "type": "apoli:or",
+                "conditions": [
+                    {
+                        "type": "apoli:actor_condition",
+                        "condition": {
+                            "type": "apoli:exists",
+                            "inverted": true
+                        }
+                    },
+                    {
+                        "type": "apoli:actor_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
+                            "inverted": true
+                        }
+                    }
+                ]
+            },
+            "bientity_action": {
+                "type": "apoli:and",
+                "actions": [
+                    {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                        }
+                    },
+                    {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "function mrt_supports:soulweaver/glow-state/clear"
+                        }
+                    },
+                    {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    }
+                ]
+            }
         }
     },
     "hit-count": {
@@ -53,8 +106,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-1"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 1 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -96,8 +157,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-2"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 2 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -139,8 +208,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-3"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 3 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -182,8 +259,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-4"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 4 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -225,8 +310,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-5"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 5 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -268,8 +361,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-6"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 6 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -311,8 +412,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-7"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 7 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -354,8 +463,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-8"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 8 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -397,8 +514,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-9"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 9 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -440,8 +565,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-10"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 10 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -483,8 +616,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-11"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 11 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -526,8 +667,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-12"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 12 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -569,8 +718,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-13"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 13 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -612,8 +769,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-14"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 14 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -655,8 +820,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-15"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 15 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -698,8 +871,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-16"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 16 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -741,8 +922,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-17"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 17 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -784,8 +973,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-18"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 18 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -827,8 +1024,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-19"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 19 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -870,8 +1075,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-20"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 20 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -913,8 +1126,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-21"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 21 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -956,8 +1177,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-22"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 22 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -999,8 +1228,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-23"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 23 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -1042,8 +1279,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-24"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 24 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -1075,8 +1320,16 @@
                     "change": 0
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/guardian/redirect-25"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "bientity_action": {
+                        "type": "apoli:actor_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "damage @s 25 mrt_supports:snapped_thread"
+                        }
+                    }
                 }
             ]
         },
@@ -1092,6 +1345,55 @@
         "entity_action": {
             "type": "apoli:execute_command",
             "command": "function mrt_supports:soulweaver/guardian/save-guarded"
+        }
+    },
+    "remove-guardian-membership-on-leave": {
+        "type": "apoli:action_on_callback",
+        "entity_action_removed": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    }
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "function mrt_supports:soulweaver/glow-state/clear"
+                }
+            ]
+        },
+        "entity_action_lost": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "iterate": "owners",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                    }
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                },
+                {
+                    "type": "apoli:execute_command",
+                    "command": "function mrt_supports:soulweaver/glow-state/clear"
+                }
+            ]
         }
     }
 }

@@ -64,37 +64,160 @@
     "clear-guardian-weaver": {
         "type": "apoli:action_on_callback",
         "entity_action_added": {
-            "type": "apoli:selector_action",
-            "selector": "@a[tag=Supports.Soulweaver.Owner]",
-            "bientity_action": {
-                "type": "apoli:invert",
-                "action": {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:power",
+                        "power": "mrt_supports:soulweaver/given/guarded-soul"
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
+                            }
+                        ]
+                    },
+                    "else_action": {
+                        "type": "apoli:nothing"
+                    }
+                },
+                {
+                    "type": "apoli:selector_action",
+                    "selector": "@a[tag=Supports.Soulweaver.Owner]",
+                    "bientity_action": {
+                        "type": "apoli:invert",
+                        "action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                        }
+                    }
                 }
-            }
+            ]
+        },
+        "entity_action_removed": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:power",
+                        "power": "mrt_supports:soulweaver/given/guarded-soul"
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
+                            }
+                        ]
+                    },
+                    "else_action": {
+                        "type": "apoli:nothing"
+                    }
+                },
+                {
+                    "type": "apoli:selector_action",
+                    "selector": "@a[tag=Supports.Soulweaver.Owner]",
+                    "bientity_action": {
+                        "type": "apoli:invert",
+                        "action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                        }
+                    }
+                }
+            ]
         },
         "entity_action_respawned": {
-            "type": "apoli:selector_action",
-            "selector": "@a[tag=Supports.Soulweaver.Owner]",
-            "bientity_action": {
-                "type": "apoli:invert",
-                "action": {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:power",
+                        "power": "mrt_supports:soulweaver/given/guarded-soul"
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
+                            }
+                        ]
+                    },
+                    "else_action": {
+                        "type": "apoli:nothing"
+                    }
+                },
+                {
+                    "type": "apoli:selector_action",
+                    "selector": "@a[tag=Supports.Soulweaver.Owner]",
+                    "bientity_action": {
+                        "type": "apoli:invert",
+                        "action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                        }
+                    }
                 }
-            }
+            ]
         },
         "entity_action_lost": {
-            "type": "apoli:selector_action",
-            "selector": "@a[tag=Supports.Soulweaver.Owner]",
-            "bientity_action": {
-                "type": "apoli:invert",
-                "action": {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:power",
+                        "power": "mrt_supports:soulweaver/given/guarded-soul"
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
+                            }
+                        ]
+                    },
+                    "else_action": {
+                        "type": "apoli:nothing"
+                    }
+                },
+                {
+                    "type": "apoli:selector_action",
+                    "selector": "@a[tag=Supports.Soulweaver.Owner]",
+                    "bientity_action": {
+                        "type": "apoli:invert",
+                        "action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                        }
+                    }
                 }
-            }
+            ]
         }
     }
 }

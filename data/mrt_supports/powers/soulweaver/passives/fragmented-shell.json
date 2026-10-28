@@ -2,7 +2,7 @@
     "name": "Fragmented Shell",
     "description": "Your mortal shape is only a borrowed silhouette around a wandering soul. The borrowed shell is frail, and it cannot strike with a living body's strength.",
     "type": "apoli:multiple",
-    
+
     "health": {
         "type": "apoli:attribute",
         "modifier": {
@@ -10,7 +10,7 @@
             "value": -5,
             "operation": "addition"
         },
-        "update_health": true
+        "update_health": false
     },
     "weakness": {
         "type": "apoli:modify_damage_dealt",

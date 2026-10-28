@@ -1,0 +1,3 @@
+execute in minecraft:overworld as @a[tag=Supports.Soulweaver.SelectionCandidate] if score @s SW.SampleOwner = $Selecting Supports.SW.ID run function mrt_supports:soulweaver/selection/close/clear-candidate-state
+execute in minecraft:the_nether as @a[tag=Supports.Soulweaver.SelectionCandidate] if score @s SW.SampleOwner = $Selecting Supports.SW.ID run function mrt_supports:soulweaver/selection/close/clear-candidate-state
+execute in minecraft:the_end as @a[tag=Supports.Soulweaver.SelectionCandidate] if score @s SW.SampleOwner = $Selecting Supports.SW.ID run function mrt_supports:soulweaver/selection/close/clear-candidate-state

@@ -28,5 +28,6 @@ scoreboard players operation $Sample SW.Distance += $DeltaX SW.dx
 scoreboard players operation $Sample SW.Distance += $DeltaY SW.dy
 scoreboard players operation $Sample SW.Distance += $DeltaZ SW.dz
 
-execute if score $Sample SW.Distance matches ..40000 if score $Sample SW.Distance < $Best SW.Distance run scoreboard players operation $BestLink Supports.SW.LinkID = @s Supports.SW.LinkID
-execute if score $Sample SW.Distance matches ..40000 if score $Sample SW.Distance < $Best SW.Distance run scoreboard players operation $Best SW.Distance = $Sample SW.Distance
+execute if score $Sample SW.Distance matches ..40000 if score $Sample SW.Distance < $SampleBest SW.Distance as @a[tag=Supports.Soulweaver.SelectionSampleClosest] if score @s SW.SampleOwner = $Selecting Supports.SW.ID run tag @s remove Supports.Soulweaver.SelectionSampleClosest
+execute if score $Sample SW.Distance matches ..40000 if score $Sample SW.Distance < $SampleBest SW.Distance run tag @s add Supports.Soulweaver.SelectionSampleClosest
+execute if score $Sample SW.Distance matches ..40000 if score $Sample SW.Distance < $SampleBest SW.Distance run scoreboard players operation $SampleBest SW.Distance = $Sample SW.Distance

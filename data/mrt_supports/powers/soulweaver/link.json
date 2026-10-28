@@ -30,102 +30,98 @@
         "type": "apoli:action_over_time",
         "interval": 1,
         "entity_action": {
-            "type": "apoli:if_else_list",
+            "type": "apoli:and",
             "actions": [
                 {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": ">=",
-                        "compare_to": 5
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 5
-                    }
-                },
-                {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": "==",
-                        "compare_to": 4
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 4
-                    }
-                },
-                {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": "==",
-                        "compare_to": 3
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 3
-                    }
-                },
-                {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": "==",
-                        "compare_to": 2
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 2
-                    }
-                },
-                {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": "==",
-                        "compare_to": 1
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 1
-                    }
-                },
-                {
-                    "condition": {
-                        "type": "apoli:entity_set_size",
-                        "set": "*:*_stand-set",
-                        "comparison": "==",
-                        "compare_to": 0
-                    },
-                    "action": {
-                        "type": "apoli:change_resource",
-                        "resource": "mrt_supports:soulweaver/link_counter",
-                        "operation": "set",
-                        "change": 0
-                    }
+                    "type": "apoli:if_else_list",
+                    "actions": [
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": ">=",
+                                "compare_to": 5
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 5
+                            }
+                        },
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 4
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 4
+                            }
+                        },
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 3
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 3
+                            }
+                        },
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 2
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 2
+                            }
+                        },
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 1
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 1
+                            }
+                        },
+                        {
+                            "condition": {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 0
+                            },
+                            "action": {
+                                "type": "apoli:change_resource",
+                                "resource": "mrt_supports:soulweaver/link_counter",
+                                "operation": "set",
+                                "change": 0
+                            }
+                        }
+                    ]
                 }
             ]
-        }
-    },
-
-    "buff-apoli": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
-            "type": "apoli:execute_command",
-            "command": "function mrt_supports:soulweaver/buffs/refresh-owner"
         }
     },
 
@@ -141,201 +137,206 @@
     "id": {
         "type": "apoli:action_on_callback",
         "entity_action_added": {
-            "type": "apoli:execute_command",
-            "command": "function mrt_supports:soulweaver/ensure-id"
-        }
-    },
-
-    "stand-set": {
-        "type": "apoli:entity_set"
-    },
-
-    "linked-set": {
-        "type": "apoli:entity_set"
-    },
-
-    "selected-set": {
-        "type": "apoli:entity_set"
-    },
-
-    "indicator-set": {
-        "type": "apoli:entity_set"
-    },
-
-    "far-indicator-set": {
-        "type": "apoli:entity_set"
-    },
-
-    "selected-indicator-set": {
-        "type": "apoli:entity_set"
-    },
-
-
-    "reclaim-stands": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
             "type": "apoli:and",
             "actions": [
                 {
                     "type": "apoli:execute_command",
-                    "command": "scoreboard players operation $Repair Supports.SW.ID = @s Supports.SW.ID"
-                },
-                {
-                    "type": "apoli:selector_action",
-                    "selector": "@e[type=minecraft:armor_stand,tag=Supports.Soulweaver.Linked]",
-                    "bientity_action": {
-                        "type": "apoli:if_else",
-                        "condition": {
-                            "type": "apoli:target_condition",
-                            "condition": {
-                                "type": "apoli:and",
-                                "conditions": [
-                                    {
-                                        "type": "apoli:power",
-                                        "power": "mrt_supports:soulweaver/given/stand-power"
-                                    },
-                                    {
-                                        "type": "apoli:command",
-                                        "command": "execute if score @s Supports.SW.ID = $Repair Supports.SW.ID",
-                                        "comparison": "==",
-                                        "compare_to": 1
-                                    }
-                                ]
-                            }
-                        },
-                        "if_action": {
-                            "type": "apoli:add_to_entity_set",
-                            "set": "mrt_supports:soulweaver/link_stand-set"
-                        },
-                        "else_action": {
-                            "type": "apoli:nothing"
-                        }
-                    }
+                    "command": "function mrt_supports:soulweaver/ensure-id"
                 }
             ]
         }
     },
 
-    "validate-linked-set": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
-            "type": "apoli:action_on_entity_set",
-            "set": "*:*_linked-set",
-            "bientity_action": {
-                "type": "apoli:and",
-                "actions": [
-                    {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "function mrt_supports:soulweaver/validation/mark-matching-stand"
-                        }
-                    },
-                    {
-                        "type": "apoli:actor_action",
-                        "action": {
-                            "type": "apoli:selector_action",
-                            "selector": "@e[type=minecraft:armor_stand,tag=Supports.Soulweaver.ValidationStand,limit=1]",
-                            "bientity_action": {
-                                "type": "apoli:and",
-                                "actions": [
-                                    {
-                                        "type": "apoli:add_to_entity_set",
-                                        "set": "mrt_supports:soulweaver/link_stand-set"
-                                    },
-                                    {
-                                        "type": "apoli:execute_command",
-                                        "command": "scoreboard players operation %t Supports.SW.ID = %a Supports.SW.ID",
-                                        "actor_selector": "%a",
-                                        "target_selector": "%t"
-                                    }
-                                ]
-                            }
-                        }
-                    },
-                    {
-                        "type": "apoli:if_else",
-                        "condition": {
-                            "type": "apoli:target_condition",
-                            "condition": {
-                                "type": "apoli:command",
-                                "command": "execute if entity @s[tag=Supports.Soulweaver.HasValidationStand]",
-                                "comparison": "==",
-                                "compare_to": 1
-                            }
-                        },
-                        "if_action": {
-                            "type": "apoli:target_action",
-                            "action": {
+    "linked-set": {
+        "type": "apoli:entity_set",
+        "persistent": true,
+        "action_on_add": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:target_action",
+                    "action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
                                 "type": "apoli:execute_command",
-                                "command": "function mrt_supports:soulweaver/validation/repair-linked-from-stand"
-                            }
-                        },
-                        "else_action": {
-                            "type": "apoli:if_else",
-                            "condition": {
-                                "type": "apoli:target_condition",
-                                "condition": {
-                                    "type": "apoli:command",
-                                    "command": "execute if score @s Supports.SW.LinkID matches 1..",
-                                    "comparison": "==",
-                                    "compare_to": 1
-                                }
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
                             },
-                            "if_action": {
-                                "type": "apoli:and",
-                                "actions": [
-                                    {
-                                        "type": "apoli:remove_from_entity_set",
-                                        "set": "mrt_supports:soulweaver/link_selected-set"
-                                    },
-                                    {
-                                        "type": "apoli:remove_from_entity_set",
-                                        "set": "mrt_supports:soulweaver/link_linked-set"
-                                    },
-                                    {
-                                        "type": "apoli:target_action",
-                                        "action": {
-                                            "type": "apoli:and",
-                                            "actions": [
-                                                {
-                                                    "type": "apoli:execute_command",
-                                                    "command": "title @s actionbar {\"text\":\"⚠ Your soul was unwoven while you were away\",\"color\":\"#21AEFF\",\"bold\":true}"
-                                                },
-                                                {
-                                                    "type": "apoli:execute_command",
-                                                    "command": "function mrt_supports:soulweaver/validation/cleanup-linked-self"
-                                                }
-                                            ]
-                                        }
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "apoli:power grant @s mrt_supports:soulweaver/given/linked-player mrt_supports:soulweaver"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "tag @s add Supports.Soulweaver.LinkedEntity"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "action_on_remove": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:target_action",
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "scoreboard players operation $IndicatorLink Supports.SW.LinkID = @s Supports.SW.LinkID"
+                    }
+                },
+                {
+                    "type": "apoli:actor_action",
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "scoreboard players operation $IndicatorOwner Supports.SW.ID = @s Supports.SW.ID"
+                    }
+                },
+                {
+                    "type": "apoli:target_action",
+                    "action": {
+                        "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/given/linked-player_indicator-set",
+                        "include_offline": true,
+                        "bientity_condition": {
+                            "type": "apoli:or",
+                            "conditions": [
+                                {
+                                    "type": "apoli:target_condition",
+                                    "condition": {
+                                        "type": "apoli:entity_type",
+                                        "entity_type": "minecraft:block_display"
                                     }
-                                ]
-                            },
-                            "else_action": {
-                                "type": "apoli:nothing"
-                            }
-                        }
-                    },
-                    {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "function mrt_supports:soulweaver/validation/clear-matching-stand"
+                                }
+                            ]
+                        },
+                        "bientity_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                                {
+                                    "type": "apoli:remove_from_entity_set",
+                                    "set": "mrt_supports:soulweaver/given/linked-player_indicator-set"
+                                },
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "kill @s"
+                                    }
+                                }
+                            ]
                         }
                     }
-                ]
-            }
-        },
-        "condition": {
-            "type": "apoli:entity_set_size",
-            "set": "*:*_linked-set",
-            "comparison": ">",
-            "compare_to": 0
+                },
+                {
+                    "type": "apoli:actor_action",
+                    "action": {
+                        "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/link_indicator-set",
+                        "bientity_condition": {
+                            "type": "apoli:or",
+                            "conditions": [
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:entity_type",
+                                                "entity_type": "minecraft:marker"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:has_command_tag",
+                                                "command_tag": "Supports.Soulweaver.Indicator"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:command",
+                                                "command": "execute if score @s Supports.SW.ID = $IndicatorOwner Supports.SW.ID",
+                                                "comparison": "==",
+                                                "compare_to": 1
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:command",
+                                                "command": "execute if score @s Supports.SW.LinkID = $IndicatorLink Supports.SW.LinkID",
+                                                "comparison": "==",
+                                                "compare_to": 1
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        "bientity_action": {
+                            "type": "apoli:and",
+                            "actions": [
+                                {
+                                    "type": "apoli:remove_from_entity_set",
+                                    "set": "mrt_supports:soulweaver/link_indicator-set"
+                                },
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "function mrt_supports:soulweaver/selection/cleanup-orphan-indicator-display"
+                                    }
+                                },
+                                {
+                                    "type": "apoli:target_action",
+                                    "action": {
+                                        "type": "apoli:execute_command",
+                                        "command": "kill @s"
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "type": "apoli:target_action",
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                    }
+                },
+                {
+                    "type": "apoli:remove_from_entity_set",
+                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                },
+                {
+                    "type": "apoli:target_action",
+                    "action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/glow-state/clear"
+                            },
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:soulweaver/validation/cleanup-linked-self"
+                            }
+                        ]
+                    }
+                }
+            ]
         }
     },
-
+    "selected-set": {
+        "type": "apoli:entity_set"
+    },
+    "indicator-set": {
+        "type": "apoli:entity_set",
+        "persistent": true
+    },
 
     "callback": {
         "type": "apoli:action_on_callback",
@@ -349,29 +350,42 @@
                 {
                     "type": "apoli:execute_command",
                     "command": "tag @s add Supports.Soulweaver.Owner"
-                }
-            ]
-        },
-        "entity_action_removed": {
-            "type": "apoli:and",
-            "actions": [
-                {
-                    "type": "apoli:execute_command",
-                    "command": "function mrt_supports:soulweaver/buffs/clear"
                 },
                 {
-                    "type": "apoli:execute_command",
-                    "command": "origin set @s mrt_supports:strands origins:empty"
-                },
-                {
-                    "type": "apoli:execute_command",
-                    "command": "tag @s remove Supports.Soulweaver.Owner"
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:and",
+                            "actions": [
+                                {
+                                    "type": "apoli:execute_command",
+                                    "command": "apoli:power grant @s mrt_supports:soulweaver/given/linked-player mrt_supports:soulweaver"
+                                },
+                                {
+                                    "type": "apoli:execute_command",
+                                    "command": "tag @s add Supports.Soulweaver.LinkedEntity"
+                                }
+                            ]
+                        }
+                    }
                 }
             ]
         },
         "entity_action_lost": {
             "type": "apoli:and",
             "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/link_linked-set"
+                    }
+                },
                 {
                     "type": "apoli:execute_command",
                     "command": "function mrt_supports:soulweaver/buffs/clear"
@@ -387,9 +401,51 @@
             ]
         }
     },
-
-
-
+    "clear-temporary-link-sets": {
+        "type": "apoli:action_on_callback",
+        "entity_action_added": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    }
+                }
+            ]
+        },
+        "entity_action_removed": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    }
+                }
+            ]
+        },
+        "entity_action_lost": {
+            "type": "apoli:and",
+            "actions": [
+                {
+                    "type": "apoli:action_on_entity_set",
+                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+                    "include_offline": true,
+                    "bientity_action": {
+                        "type": "apoli:remove_from_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    }
+                }
+            ]
+        }
+    },
 
     "link": {
         "type": "apoli:action_on_entity_use",
@@ -412,7 +468,7 @@
                             "actions": [
                                 {
                                     "type": "apoli:execute_command",
-                                    "command": "title @s actionbar {\"text\":\"Cannot weave a fractured soul\",\"color\":\"#21AEFF\",\"bold\":true}"
+                                    "command": "title @s actionbar {\"text\":\"⚠ Cannot weave a fractured soul\",\"color\":\"#21AEFF\",\"bold\":true}"
                                 },
                                 {
                                     "type": "apoli:trigger_cooldown",
@@ -447,7 +503,7 @@
                             "actions": [
                                 {
                                     "type": "apoli:execute_command",
-                                    "command": "title @s actionbar {\"text\":\"⚠ The player's soul is weaved to another Soul Weaver\",\"color\":\"#21AEFF\",\"bold\":true}"
+                                    "command": "title @s actionbar {\"text\":\"⚠ The player's soul is woven to another Soul Weaver\",\"color\":\"#21AEFF\",\"bold\":true}"
                                 },
                                 {
                                     "type": "apoli:trigger_cooldown",
@@ -500,7 +556,7 @@
                                 "type": "apoli:actor_condition",
                                 "condition": {
                                     "type": "apoli:entity_set_size",
-                                    "set": "*:*_stand-set",
+                                    "set": "mrt_supports:soulweaver/link_linked-set",
                                     "comparison": ">=",
                                     "compare_to": 5
                                 }
@@ -519,7 +575,7 @@
                             "actions": [
                                 {
                                     "type": "apoli:execute_command",
-                                    "command": "title @s actionbar {\"text\":\"⚠ Max souls weaved\",\"color\":\"#21AEFF\",\"bold\":true}"
+                                    "command": "title @s actionbar {\"text\":\"⚠ Max souls woven\",\"color\":\"#21AEFF\",\"bold\":true}"
                                 },
                                 {
                                     "type": "apoli:trigger_cooldown",
@@ -553,7 +609,7 @@
                                 "type": "apoli:actor_condition",
                                 "condition": {
                                     "type": "apoli:entity_set_size",
-                                    "set": "*:*_stand-set",
+                                    "set": "mrt_supports:soulweaver/link_linked-set",
                                     "comparison": "<",
                                     "compare_to": 5
                                 }
@@ -573,26 +629,6 @@
                         "type": "apoli:and",
                         "actions": [
                             {
-                                "type": "apoli:actor_action",
-                                "action": {
-                                    "type": "apoli:and",
-                                    "actions": [
-                                        {
-                                            "type": "apoli:execute_command",
-                                            "command": "function mrt_supports:soulweaver/summon-stand"
-                                        },
-                                        {
-                                            "type": "apoli:selector_action",
-                                            "selector": "@e[type=minecraft:armor_stand,tag=Supports.Soulweaver.NewStand,sort=nearest,limit=1]",
-                                            "bientity_action": {
-                                                "type": "apoli:add_to_entity_set",
-                                                "set": "mrt_supports:soulweaver/link_stand-set"
-                                            }
-                                        }
-                                    ]
-                                }
-                            },
-                            {
                                 "type": "apoli:execute_command",
                                 "command": "execute as %a run scoreboard players operation %a Supports.SW.ID = @s Supports.SW.ID",
                                 "actor_selector": "%a",
@@ -605,45 +641,10 @@
                                 "target_selector": "%t"
                             },
                             {
-                                "type": "apoli:execute_command",
-                                "command": "execute as %t run scoreboard players operation @s Supports.SW.LinkID = $NextLink Supports.SW.LinkID",
-                                "actor_selector": "%a",
-                                "target_selector": "%t"
-                            },
-                            {
                                 "type": "apoli:target_action",
                                 "action": {
-                                    "type": "apoli:and",
-                                    "actions": [
-                                        {
-                                            "type": "apoli:execute_command",
-                                            "command": "apoli:power grant @s mrt_supports:soulweaver/given/linked-player mrt_supports:soulweaver"
-                                        },
-                                        {
-                                            "type": "apoli:execute_command",
-                                            "command": "tag @s add Supports.Soulweaver.LinkedEntity"
-                                        },
-                                        {
-                                            "type": "apoli:selector_action",
-                                            "selector": "@e[type=minecraft:armor_stand,tag=Supports.Soulweaver.NewStand,sort=nearest,limit=1]",
-                                            "bientity_action": {
-                                                "type": "apoli:and",
-                                                "actions": [
-                                                    {
-                                                        "type": "apoli:add_to_entity_set",
-                                                        "set": "mrt_supports:soulweaver/given/linked-player_set"
-                                                    },
-                                                    {
-                                                        "type": "apoli:invert",
-                                                        "action": {
-                                                            "type": "apoli:add_to_entity_set",
-                                                            "set": "*:soulweaver/given/stand-power_set"
-                                                        }
-                                                    }
-                                                ]
-                                            }
-                                        }
-                                    ]
+                                    "type": "apoli:execute_command",
+                                    "command": "function mrt_supports:soulweaver/validation/ensure-linkid"
                                 }
                             },
                             {
@@ -678,13 +679,6 @@
                                 "command": "execute as %t run title @s actionbar [{\"selector\":\"%a\",\"color\":\"#21AEFF\",\"bold\":true},{\"text\":\" has woven your soul\",\"color\":\"#21AEFF\",\"bold\":true}]",
                                 "actor_selector": "%a",
                                 "target_selector": "%t"
-                            },
-                            {
-                                "type": "apoli:actor_action",
-                                "action": {
-                                    "type": "apoli:execute_command",
-                                    "command": "tag @e[type=minecraft:armor_stand,tag=Supports.Soulweaver.NewStand] remove Supports.Soulweaver.NewStand"
-                                }
                             }
                         ]
                     }
@@ -723,25 +717,11 @@
             "actions": [
                 {
                     "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
-                },
-                {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
-                },
-                {
-                    "type": "apoli:remove_from_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-set"
-                },
-                {
-                    "type": "apoli:remove_from_entity_set",
                     "set": "mrt_supports:soulweaver/link_linked-set"
                 },
                 {
                     "type": "apoli:execute_command",
-                    "command": "execute as %t run title @s actionbar [{\"selector\":\"%a\",\"color\":\"#21AEFF\",\"bold\":true},{\"text\":\" has unwoven your soul\",\"color\":\"#21AEFF\",\"bold\":true}]",
-                    "actor_selector": "%a",
-                    "target_selector": "%t"
+                    "command": "execute as %t run title @s actionbar [{\"selector\":\"%a\",\"color\":\"#21AEFF\",\"bold\":true},{\"text\":\" has unwoven your soul\",\"color\":\"#21AEFF\",\"bold\":true}]"
                 },
                 {
                     "type": "apoli:target_action",
@@ -749,39 +729,12 @@
                         "type": "apoli:execute_command",
                         "command": "function mrt_supports:soulweaver/effects/unlink-owner"
                     }
-                },
-                {
-                    "type": "apoli:target_action",
-                    "action": {
-                        "type": "apoli:and",
-                        "actions": [
-                            {
-                                "type": "apoli:action_on_entity_set",
-                                "set": "mrt_supports:soulweaver/given/linked-player_set",
-                                "bientity_action": {
-                                    "type": "apoli:target_action",
-                                    "action": {
-                                        "type": "apoli:execute_command",
-                                        "command": "kill @s"
-                                    }
-                                }
-                            },
-                            {
-                                "type": "apoli:execute_command",
-                                "command": "function mrt_supports:soulweaver/validation/kill-matching-stand"
-                            },
-                            {
-                                "type": "apoli:execute_command",
-                                "command": "function mrt_supports:soulweaver/validation/cleanup-linked-self"
-                            }
-                        ]
-                    }
                 }
             ]
         },
         "bientity_condition": {
             "type": "apoli:in_entity_set",
-            "set": "*:*_linked-set"
+            "set": "mrt_supports:soulweaver/link_linked-set"
         },
         "item_condition": {
             "type": "apoli:empty"
@@ -789,5 +742,192 @@
         "hands": [
             "main_hand"
         ]
+    },
+    "far-indicator-set": {
+        "type": "apoli:entity_set"
+    },
+    "selected-indicator-set": {
+        "type": "apoli:entity_set"
+    },
+    "refresh-owner-buffs": {
+        "type": "apoli:action_over_time",
+        "interval": 1,
+        "entity_action": {
+            "type": "apoli:if_else_list",
+            "actions": [
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": ">=",
+                                "compare_to": 5
+                            },
+                            {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer5",
+                                "inverted": true
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/apply-5"
+                    }
+                },
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 4
+                            },
+                            {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer4",
+                                "inverted": true
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/apply-4"
+                    }
+                },
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer3",
+                                "inverted": true
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/apply-3"
+                    }
+                },
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 2
+                            },
+                            {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer2",
+                                "inverted": true
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/apply-2"
+                    }
+                },
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 1
+                            },
+                            {
+                                "type": "apoli:power",
+                                "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer1",
+                                "inverted": true
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/apply-1"
+                    }
+                },
+                {
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:entity_set_size",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
+                                "comparison": "==",
+                                "compare_to": 0
+                            },
+                            {
+                                "type": "apoli:or",
+                                "conditions": [
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/1link"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/2link"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/3link"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/4link"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/5link"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer1"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer2"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer3"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer4"
+                                    },
+                                    {
+                                        "type": "apoli:power",
+                                        "power": "mrt_supports:soulweaver/buffs/soul-strength-maintainer5"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    "action": {
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/buffs/clear"
+                    }
+                }
+            ]
+        }
     }
 }

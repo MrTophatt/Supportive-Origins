@@ -1,5 +1,8 @@
+execute unless data storage mrt_supports:soulweaver {state_cleanup_v2:1b} run function mrt_supports:soulweaver/migrate-state-cleanup
 scoreboard objectives add Supports.SW.ID dummy
 scoreboard objectives add Supports.SW.LinkID dummy
+scoreboard objectives add SW.GlowState dummy
+execute as @a unless score @s SW.GlowState matches 0..2 run function mrt_supports:soulweaver/glow-state/clear
 scoreboard objectives add SW.Distance dummy
 scoreboard objectives add SW.ax dummy
 scoreboard objectives add SW.ay dummy
@@ -10,11 +13,10 @@ scoreboard objectives add SW.pz dummy
 scoreboard objectives add SW.dx dummy
 scoreboard objectives add SW.dy dummy
 scoreboard objectives add SW.dz dummy
-scoreboard objectives add SW.Selected dummy
+scoreboard objectives add SW.SampleOwner dummy
 scoreboard objectives add SW.LanternY dummy
 scoreboard objectives add SW.LanternStrand dummy
 scoreboard objectives add SW.LanternParticle dummy
-scoreboard objectives add SW.ResonantRayStep dummy
 scoreboard objectives add ml.phase100 dummy
 scoreboard objectives add ml.bob_phase dummy
 scoreboard objectives add ml.sin dummy
@@ -46,11 +48,9 @@ scoreboard objectives add SW.LastY dummy
 scoreboard objectives add SW.LastZ dummy
 scoreboard objectives add SW.IsMoving dummy
 scoreboard objectives add SW.PosReady dummy
-scoreboard objectives add SW.LinkCount dummy
-scoreboard objectives add SW.BuffLevel dummy
-scoreboard objectives add SW.StrandLinks dummy
+scoreboard objectives add SW.Indicator dummy
+scoreboard objectives add SW.IndGen dummy
 scoreboard objectives add SW.Health dummy
-scoreboard objectives add SW.GuardianID dummy
 scoreboard objectives add SW.LanternGeneration dummy
 scoreboard objectives add SW.FractureTime dummy
 scoreboard objectives add SW.FracMin dummy
@@ -79,9 +79,8 @@ execute in minecraft:the_end as @e[tag=Supports.Soulweaver.Adv.VeilKillWindow] r
 execute in minecraft:overworld as @e[tag=Supports.Soulweaver.Adv.VeilSneaked] run tag @s remove Supports.Soulweaver.Adv.VeilSneaked
 execute in minecraft:the_nether as @e[tag=Supports.Soulweaver.Adv.VeilSneaked] run tag @s remove Supports.Soulweaver.Adv.VeilSneaked
 execute in minecraft:the_end as @e[tag=Supports.Soulweaver.Adv.VeilSneaked] run tag @s remove Supports.Soulweaver.Adv.VeilSneaked
-# Drop stale link buffs on reload; surviving link stands rebuild the correct tier.
+# Clear the old grants and effects; the maintainer powers rebuild the current tier.
 execute as @a run function mrt_supports:soulweaver/buffs/clear
-execute in minecraft:overworld run forceload add 0 0
 scoreboard players add $Next Supports.SW.ID 0
 scoreboard players add $NextLink Supports.SW.LinkID 0
 scoreboard players add $NextMark SW.MarkID 0
@@ -122,4 +121,3 @@ scoreboard players set #NegOne ml.tmp -1
 scoreboard players set #Twenty ml.tmp 20
 scoreboard players set #Two ml.tmp 2
 scoreboard players set #TwelveHundred ml.tmp 1200
-execute in minecraft:overworld run apoli:power grant @e[type=minecraft:armor_stand,tag=Supports.Soulweaver.Linked] mrt_supports:soulweaver/given/stand-power mrt_supports:soulweaver

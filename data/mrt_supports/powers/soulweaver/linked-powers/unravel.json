@@ -111,7 +111,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": ">=",
             "compare_to": 4
         }
@@ -139,7 +139,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": "<=",
             "compare_to": 3
         }
@@ -274,8 +274,8 @@
                             {
                                 "type": "apoli:target_condition",
                                 "condition": {
-                                    "type": "apoli:nbt",
-                                    "nbt": "{Tags:[\"Supports.Soulweaver.LinkedEntity\"]}"
+                                    "type": "apoli:in_entity_set",
+                                    "set": "mrt_supports:soulweaver/link_linked-set"
                                 }
                             },
                             {
@@ -305,8 +305,8 @@
             "type": "apoli:projectile",
             "projectile": "minecraft:llama_spit",
             "projectile_condition": {
-                    "type": "apoli:nbt",
-                    "nbt": "{Tags:[\"Supports.Soulweaver.UnravelProjectile\"]}"
+                "type": "apoli:nbt",
+                "nbt": "{Tags:[\"Supports.Soulweaver.UnravelProjectile\"]}"
             }
         },
         "bientity_condition": {

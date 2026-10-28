@@ -65,10 +65,19 @@
             "value": 0.10
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": "<=",
-            "compare_to": 1
+            "type": "apoli:or",
+            "conditions": [
+                {
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/1link"
+                },
+                {
+                    "type": "apoli:entity_set_size",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "comparison": "==",
+                    "compare_to": 0
+                }
+            ]
         }
     },
     "damage-0-1": {
@@ -79,10 +88,19 @@
             "value": 0.5
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": "<=",
-            "compare_to": 1
+            "type": "apoli:or",
+            "conditions": [
+                {
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/1link"
+                },
+                {
+                    "type": "apoli:entity_set_size",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
+                    "comparison": "==",
+                    "compare_to": 0
+                }
+            ]
         }
     },
 
@@ -94,19 +112,15 @@
             "value": 0.125
         },
         "condition": {
-            "type": "apoli:and",
+            "type": "apoli:or",
             "conditions": [
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": "<=",
-                    "compare_to": 3
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/2link"
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": ">=",
-                    "compare_to": 2
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/3link"
                 }
             ]
         }
@@ -119,19 +133,15 @@
             "value": 1.0
         },
         "condition": {
-            "type": "apoli:and",
+            "type": "apoli:or",
             "conditions": [
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": "<=",
-                    "compare_to": 3
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/2link"
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": ">=",
-                    "compare_to": 2
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/3link"
                 }
             ]
         }
@@ -145,10 +155,8 @@
             "value": 0.15
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": "==",
-            "compare_to": 4
+            "type": "apoli:power",
+            "power": "mrt_supports:soulweaver/buffs/4link"
         }
     },
     "damage-4": {
@@ -159,10 +167,8 @@
             "value": 1.0
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": "==",
-            "compare_to": 4
+            "type": "apoli:power",
+            "power": "mrt_supports:soulweaver/buffs/4link"
         }
     },
 
@@ -174,10 +180,8 @@
             "value": 0.175
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": ">=",
-            "compare_to": 5
+            "type": "apoli:power",
+            "power": "mrt_supports:soulweaver/buffs/5link"
         }
     },
     "damage-5": {
@@ -188,10 +192,8 @@
             "value": 1.5
         },
         "condition": {
-            "type": "apoli:scoreboard",
-            "objective": "SW.StrandLinks",
-            "comparison": ">=",
-            "compare_to": 5
+            "type": "apoli:power",
+            "power": "mrt_supports:soulweaver/buffs/5link"
         }
     }
 }

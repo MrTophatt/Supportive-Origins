@@ -1,4 +1,4 @@
-{
+﻿{
     "name": "Resonant Strand",
     "description": "Two souls strike the same note, carrying a shared intention through the weave. The chosen soul shares the gifts of your current Lantern Strand.",
     "badges": [
@@ -40,16 +40,34 @@
             "type": "apoli:and",
             "actions": [
                 {
-                    "type": "apoli:execute_command",
-                    "command": "scoreboard players operation %t SW.StrandLinks = %a SW.BuffLevel",
-                    "actor_selector": "%a",
-                    "target_selector": "%t"
-                },
-                {
                     "type": "apoli:target_action",
                     "action": {
                         "type": "apoli:execute_command",
                         "command": "apoli:power grant @s mrt_supports:soulweaver/strands/force-pulse-cooldown mrt_supports:resonant_strand_cooldown"
+                    }
+                },
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/given/guarded-soul"
+                        }
+                    },
+                    "if_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "function mrt_supports:soulweaver/glow-state/guardian"
+                        }
+                    },
+                    "else_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "function mrt_supports:soulweaver/glow-state/resonant"
+                        }
                     }
                 }
             ]
@@ -73,10 +91,6 @@
                             {
                                 "type": "apoli:execute_command",
                                 "command": "apoli:power revoke @s mrt_supports:soulweaver/strands/force-pulse-cooldown from mrt_supports:resonant_strand_cooldown"
-                            },
-                            {
-                                "type": "apoli:execute_command",
-                                "command": "scoreboard players reset @s SW.StrandLinks"
                             }
                         ]
                     }
@@ -87,28 +101,33 @@
                         "type": "apoli:execute_command",
                         "command": "function mrt_supports:soulweaver/advancements/perfect-resonance/reset"
                     }
+                },
+                {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:target_condition",
+                        "condition": {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/given/guarded-soul"
+                        }
+                    },
+                    "if_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "function mrt_supports:soulweaver/glow-state/guardian"
+                        }
+                    },
+                    "else_action": {
+                        "type": "apoli:target_action",
+                        "action": {
+                            "type": "apoli:execute_command",
+                            "command": "function mrt_supports:soulweaver/glow-state/clear"
+                        }
+                    }
                 }
             ]
         }
-    },
-
-    "share-link-count": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
-            "bientity_action": {
-                "type": "apoli:execute_command",
-                "command": "scoreboard players operation %t SW.StrandLinks = %a SW.BuffLevel",
-                "actor_selector": "%a",
-                "target_selector": "%t"
-            }
-        }
-    },
-
-    "indicator-set": {
-        "type": "apoli:entity_set"
     },
 
     "strands-function": {
@@ -339,78 +358,85 @@
                             "if_action": {
                                 "type": "apoli:and",
                                 "actions": [
-                                {
-                                    "type": "apoli:add_to_entity_set",
-                                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
-                                },
-                                {
-                                    "type": "apoli:remove_from_entity_set",
-                                    "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
-                                },
-                                {
-                                    "type": "apoli:actor_action",
-                                    "action": {
-                                        "type": "apoli:action_on_entity_set",
-                                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
-                                        "bientity_condition": {
-                                            "type": "apoli:in_entity_set",
-                                            "set": "mrt_supports:soulweaver/link_selected-set",
-                                            "inverted": true
-                                        },
-                                        "bientity_action": {
-                                            "type": "apoli:remove_from_entity_set",
-                                            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
-                                        }
-                                    }
-                                },
-                                {
-                                    "type": "apoli:actor_action",
-                                    "action": {
-                                        "type": "apoli:change_resource",
-                                        "resource": "mrt_supports:soulweaver/linked-powers/resonant-strand_strands-function",
-                                        "operation": "set",
-                                        "change": 1
-                                    }
-                                },
-                                {
-                                    "type": "apoli:actor_action",
-                                    "action": {
-                                        "type": "apoli:and",
-                                        "actions": [
-                                            {
-                                                "type": "apoli:play_sound",
-                                                "sound": "minecraft:block.beacon.power_select",
-                                                "volume": 0.65,
-                                                "pitch": 1.30
-                                            },
-                                            {
-                                                "type": "apoli:play_sound",
-                                                "sound": "minecraft:item.trident.return",
-                                                "volume": 0.45,
-                                                "pitch": 1.65
-                                            }
-                                        ]
-                                    }
-                                }
-                            ]
-                        },
-                        "else_action": {
-                            "type": "apoli:actor_action",
-                            "action": {
-                                "type": "apoli:and",
-                                "actions": [
                                     {
-                                        "type": "apoli:trigger_cooldown",
-                                        "power": "mrt_supports:soulweaver/passives/see-health_cooldown"
+                                        "type": "apoli:add_to_entity_set",
+                                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
                                     },
                                     {
-                                        "type": "apoli:execute_command",
-                                        "command": "title @s actionbar {\"text\":\"Woven soul must be within 100 blocks to use Resonant Strand\",\"color\":\"#21AEFF\",\"bold\":true}"
+                                        "type": "apoli:target_action",
+                                        "action": {
+                                            "type": "apoli:execute_command",
+                                            "command": "apoli:power revoke @s mrt_supports:soulweaver/given/guarded-soul from mrt_supports:guardian_weaver"
+                                        }
+                                    },
+                                    {
+                                        "type": "apoli:remove_from_entity_set",
+                                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                                    },
+                                    {
+                                        "type": "apoli:actor_action",
+                                        "action": {
+                                            "type": "apoli:action_on_entity_set",
+                                            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+                                            "bientity_condition": {
+                                                "type": "apoli:in_entity_set",
+                                                "set": "mrt_supports:soulweaver/link_selected-set",
+                                                "inverted": true
+                                            },
+                                            "bientity_action": {
+                                                "type": "apoli:remove_from_entity_set",
+                                                "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "type": "apoli:actor_action",
+                                        "action": {
+                                            "type": "apoli:change_resource",
+                                            "resource": "mrt_supports:soulweaver/linked-powers/resonant-strand_strands-function",
+                                            "operation": "set",
+                                            "change": 1
+                                        }
+                                    },
+                                    {
+                                        "type": "apoli:actor_action",
+                                        "action": {
+                                            "type": "apoli:and",
+                                            "actions": [
+                                                {
+                                                    "type": "apoli:play_sound",
+                                                    "sound": "minecraft:block.beacon.power_select",
+                                                    "volume": 0.65,
+                                                    "pitch": 1.3
+                                                },
+                                                {
+                                                    "type": "apoli:play_sound",
+                                                    "sound": "minecraft:item.trident.return",
+                                                    "volume": 0.45,
+                                                    "pitch": 1.65
+                                                }
+                                            ]
+                                        }
                                     }
                                 ]
+                            },
+                            "else_action": {
+                                "type": "apoli:actor_action",
+                                "action": {
+                                    "type": "apoli:and",
+                                    "actions": [
+                                        {
+                                            "type": "apoli:trigger_cooldown",
+                                            "power": "mrt_supports:soulweaver/passives/see-health_cooldown"
+                                        },
+                                        {
+                                            "type": "apoli:execute_command",
+                                            "command": "title @s actionbar {\"text\":\"Woven soul must be within 100 blocks to use Resonant Strand\",\"color\":\"#21AEFF\",\"bold\":true}"
+                                        }
+                                    ]
+                                }
                             }
                         }
-                    }
                     }
                 }
             ]
@@ -428,7 +454,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 3
                 },
@@ -467,7 +493,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": "<",
             "compare_to": 3
         }
@@ -501,7 +527,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 3
                 },
@@ -543,10 +569,129 @@
                             "compare_to": 100
                         },
                         {
+                            "type": "apoli:or",
+                            "conditions": [
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:overworld"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_nether"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:overworld"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_end"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_nether"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:overworld"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_nether"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_end"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_end"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:overworld"
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "apoli:and",
+                                    "conditions": [
+                                        {
+                                            "type": "apoli:actor_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_end"
+                                            }
+                                        },
+                                        {
+                                            "type": "apoli:target_condition",
+                                            "condition": {
+                                                "type": "apoli:dimension",
+                                                "dimension": "minecraft:the_nether"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
                             "type": "apoli:actor_condition",
                             "condition": {
                                 "type": "apoli:entity_set_size",
-                                "set": "mrt_supports:soulweaver/link_stand-set",
+                                "set": "mrt_supports:soulweaver/link_linked-set",
                                 "comparison": "<",
                                 "compare_to": 3
                             }
@@ -706,64 +851,6 @@
         }
     },
 
-    "beam-workaround": {
-        "type": "apoli:action_over_time",
-        "interval": 1,
-        "entity_action": {
-            "type": "apoli:action_on_entity_set",
-            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
-            "bientity_action": {
-                "type": "apoli:and",
-                "actions": [
-                    {
-                        "type": "apoli:actor_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "execute store result score @s SW.LanternStrand run apoli:resource get @s mrt_supports:soulweaver/lantern-strands_state"
-                        }
-                    },
-                    {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "tag @s add Supports.Soulweaver.ResonantBeamTarget"
-                        }
-                    },
-                    {
-                        "type": "apoli:actor_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "function mrt_supports:soulweaver/resonance/beam/start"
-                        }
-                    },
-                    {
-                        "type": "apoli:target_action",
-                        "action": {
-                            "type": "apoli:execute_command",
-                            "command": "tag @s remove Supports.Soulweaver.ResonantBeamTarget"
-                        }
-                    }
-                ]
-            }
-        },
-        "condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
-                    "comparison": ">",
-                    "compare_to": 0
-                },
-                {
-                    "type": "apoli:power_active",
-                    "power": "mrt_supports:soulweaver/linked-powers/veil-beyond_toggle",
-                    "inverted": true
-                }
-            ]
-        }
-    },
-
     "glow-renewal": {
         "type": "apoli:entity_glow",
         "use_teams": false,
@@ -775,7 +862,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -806,7 +908,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -837,7 +954,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -868,7 +1000,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -899,7 +1046,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -930,7 +1092,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -960,7 +1137,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -990,7 +1182,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -1020,7 +1227,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -1050,7 +1272,22 @@
             "conditions": [
                 {
                     "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                    "set": "mrt_supports:soulweaver/link_linked-set"
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/resonant"
+                    }
+                },
+                {
+                    "type": "apoli:target_condition",
+                    "condition": {
+                        "type": "apoli:power_active",
+                        "power": "mrt_supports:soulweaver/glow-state/guardian",
+                        "inverted": true
+                    }
                 },
                 {
                     "type": "apoli:in_entity_set",
@@ -1069,360 +1306,38 @@
         }
     },
 
-    "indicator-glow-renewal": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.20,
-        "green": 1.00,
-        "blue": 0.35,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 0
-                    }
-                }
-            ]
-        }
-    },
-
-    "selected-indicator-glow-renewal": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.56,
-        "green": 1.00,
-        "blue": 0.64,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 0
-                    }
-                }
-            ]
-        }
-    },
-
-    "indicator-glow-warding": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.20,
-        "green": 0.45,
-        "blue": 1.00,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 1
-                    }
-                }
-            ]
-        }
-    },
-
-    "selected-indicator-glow-warding": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.56,
-        "green": 0.70,
-        "blue": 1.00,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 1
-                    }
-                }
-            ]
-        }
-    },
-
-    "indicator-glow-fervor": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.00,
-        "green": 0.25,
-        "blue": 0.05,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 2
-                    }
-                }
-            ]
-        }
-    },
-
-    "selected-indicator-glow-fervor": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.00,
-        "green": 0.59,
-        "blue": 0.48,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 2
-                    }
-                }
-            ]
-        }
-    },
-
-    "indicator-glow-force": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.65,
-        "green": 0.20,
-        "blue": 1.00,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 3
-                    }
-                }
-            ]
-        }
-    },
-
-    "selected-indicator-glow-force": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 0.81,
-        "green": 0.56,
-        "blue": 1.00,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 3
-                    }
-                }
-            ]
-        }
-    },
-
-    "indicator-glow-resolve": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.00,
-        "green": 0.75,
-        "blue": 0.15,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set",
-                    "inverted": true
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 4
-                    }
-                }
-            ]
-        }
-    },
-
-    "selected-indicator-glow-resolve": {
-        "type": "apoli:entity_glow",
-        "use_teams": false,
-        "red": 1.00,
-        "green": 0.86,
-        "blue": 0.53,
-        "bientity_condition": {
-            "type": "apoli:and",
-            "conditions": [
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_far-indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_indicator-set"
-                },
-                {
-                    "type": "apoli:in_entity_set",
-                    "set": "mrt_supports:soulweaver/link_selected-indicator-set"
-                },
-                {
-                    "type": "apoli:actor_condition",
-                    "condition": {
-                        "type": "apoli:resource",
-                        "resource": "mrt_supports:soulweaver/lantern-strands_state",
-                        "comparison": "==",
-                        "compare_to": 4
-                    }
-                }
-            ]
-        }
-    },
-
     "cleanup": {
         "type": "apoli:action_on_callback",
+        "entity_action_added": {
+            "type": "apoli:action_on_entity_set",
+            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+            "include_offline": true,
+            "bientity_action": {
+                "type": "apoli:remove_from_entity_set",
+                "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+            }
+        },
         "entity_action_removed": {
             "type": "apoli:action_on_entity_set",
             "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+            "include_offline": true,
+            "bientity_action": {
+                "type": "apoli:remove_from_entity_set",
+                "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+            }
+        },
+        "entity_action_lost": {
+            "type": "apoli:action_on_entity_set",
+            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+            "include_offline": true,
             "bientity_action": {
                 "type": "apoli:remove_from_entity_set",
                 "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
             }
         }
+    },
+
+    "indicator-set": {
+        "type": "apoli:entity_set"
     }
 }

@@ -1,4 +1,3 @@
-data merge entity @s {Health:2.0f}
 effect give @s minecraft:weakness 30 1 true
 effect give @s minecraft:mining_fatigue 30 1 true
 effect give @s minecraft:slowness 18 2 true

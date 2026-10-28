@@ -1,0 +1,8 @@
+{
+    "type": "beneficial",
+    "powers": [
+        "mrt_supports:soulweaver/buffs/5link"
+    ],
+    "name": "Soul Strength",
+    "icon": "mrt_supports:soul_lantern"
+}

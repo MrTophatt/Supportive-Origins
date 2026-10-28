@@ -56,7 +56,7 @@
             ]
         }
     },
-    
+
     "heal-0-1": {
         "type": "apoli:action_over_time",
         "interval": 40,
@@ -93,10 +93,19 @@
                     "compare_to": 1.0
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": "<=",
-                    "compare_to": 1
+                    "type": "apoli:or",
+                    "conditions": [
+                        {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/buffs/1link"
+                        },
+                        {
+                            "type": "apoli:entity_set_size",
+                            "set": "mrt_supports:soulweaver/link_linked-set",
+                            "comparison": "==",
+                            "compare_to": 0
+                        }
+                    ]
                 }
             ]
         }
@@ -138,16 +147,17 @@
                     "compare_to": 1.0
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": "<=",
-                    "compare_to": 3
-                },
-                {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": ">=",
-                    "compare_to": 2
+                    "type": "apoli:or",
+                    "conditions": [
+                        {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/buffs/2link"
+                        },
+                        {
+                            "type": "apoli:power",
+                            "power": "mrt_supports:soulweaver/buffs/3link"
+                        }
+                    ]
                 }
             ]
         }
@@ -189,10 +199,8 @@
                     "compare_to": 1.0
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": "==",
-                    "compare_to": 4
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/4link"
                 }
             ]
         }
@@ -234,10 +242,8 @@
                     "compare_to": 1.0
                 },
                 {
-                    "type": "apoli:scoreboard",
-                    "objective": "SW.StrandLinks",
-                    "comparison": ">=",
-                    "compare_to": 5
+                    "type": "apoli:power",
+                    "power": "mrt_supports:soulweaver/buffs/5link"
                 }
             ]
         }

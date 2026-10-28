@@ -33,8 +33,8 @@
         "cooldown": 200,
         "hud_render": {
             "should_render": true,
-            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar.png",
-            "bar_index": 3
+            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar_01.png",
+            "bar_index": 6
         }
     },
 
@@ -43,8 +43,8 @@
         "cooldown": 400,
         "hud_render": {
             "should_render": true,
-            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar.png",
-            "bar_index": 3
+            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar_01.png",
+            "bar_index": 6
         }
     },
 
@@ -55,8 +55,8 @@
         "start_value": 0,
         "hud_render": {
             "should_render": true,
-            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar.png",
-            "bar_index": 3,
+            "sprite_location": "origins:textures/gui/sprites/hud_render/apace/resource_bar_01.png",
+            "bar_index": 6,
             "condition": {
                 "type": "apoli:resource",
                 "resource": "mrt_supports:soulweaver/linked-powers/soul-recall_all-tp-resource",
@@ -68,7 +68,7 @@
             "type": "apoli:if_else",
             "condition": {
                 "type": "apoli:entity_set_size",
-                "set": "mrt_supports:soulweaver/link_stand-set",
+                "set": "mrt_supports:soulweaver/link_linked-set",
                 "comparison": ">=",
                 "compare_to": 2
             },
@@ -84,11 +84,19 @@
                         "command": "function mrt_supports:soulweaver/advancements/mass-recall"
                     },
                     {
+                        "type": "apoli:execute_command",
+                        "command": "scoreboard players set $OnlineLinks SW.AdvCount 0"
+                    },
+                    {
                         "type": "apoli:action_on_entity_set",
                         "set": "mrt_supports:soulweaver/link_linked-set",
                         "bientity_action": {
                             "type": "apoli:and",
                             "actions": [
+                                {
+                                    "type": "apoli:execute_command",
+                                    "command": "scoreboard players add $OnlineLinks SW.AdvCount 1"
+                                },
                                 {
                                     "type": "apoli:if_else",
                                     "condition": {
@@ -347,7 +355,7 @@
                     "type": "apoli:if_else",
                     "condition": {
                         "type": "apoli:entity_set_size",
-                        "set": "mrt_supports:soulweaver/link_stand-set",
+                        "set": "mrt_supports:soulweaver/link_linked-set",
                         "comparison": ">",
                         "compare_to": 1
                     },
@@ -372,7 +380,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 1
                 },
@@ -415,7 +423,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": ">=",
                     "compare_to": 2
                 },
@@ -463,7 +471,7 @@
         },
         "condition": {
             "type": "apoli:entity_set_size",
-            "set": "mrt_supports:soulweaver/link_stand-set",
+            "set": "mrt_supports:soulweaver/link_linked-set",
             "comparison": "==",
             "compare_to": 0
         }
@@ -494,7 +502,7 @@
             "conditions": [
                 {
                     "type": "apoli:entity_set_size",
-                    "set": "mrt_supports:soulweaver/link_stand-set",
+                    "set": "mrt_supports:soulweaver/link_linked-set",
                     "comparison": "==",
                     "compare_to": 1
                 },
@@ -518,7 +526,7 @@
                 "conditions": [
                     {
                         "type": "apoli:entity_set_size",
-                        "set": "mrt_supports:soulweaver/link_stand-set",
+                        "set": "mrt_supports:soulweaver/link_linked-set",
                         "comparison": ">=",
                         "compare_to": 2
                     },

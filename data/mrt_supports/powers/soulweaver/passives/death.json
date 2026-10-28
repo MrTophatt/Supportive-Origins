@@ -29,6 +29,24 @@
                     },
                     {
                         "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set",
+                        "include_offline": true,
+                        "bientity_action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/resonant-strand_resonate-set"
+                        }
+                    },
+                    {
+                        "type": "apoli:action_on_entity_set",
+                        "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set",
+                        "include_offline": true,
+                        "bientity_action": {
+                            "type": "apoli:remove_from_entity_set",
+                            "set": "mrt_supports:soulweaver/linked-powers/guardian-weaver_guarded-set"
+                        }
+                    },
+                    {
+                        "type": "apoli:action_on_entity_set",
                         "set": "mrt_supports:soulweaver/link_selected-set",
                         "bientity_action": {
                             "type": "apoli:remove_from_entity_set",
@@ -61,38 +79,14 @@
                                 {
                                     "type": "apoli:remove_from_entity_set",
                                     "set": "mrt_supports:soulweaver/link_linked-set"
-                                },
-                                {
-                                    "type": "apoli:target_action",
-                                    "action": {
-                                        "type": "apoli:execute_command",
-                                        "command": "function mrt_supports:soulweaver/validation/cleanup-linked-self"
-                                    }
                                 }
                             ]
-                        }
+                        },
+                        "include_offline": true
                     },
                     {
-                        "type": "apoli:action_on_entity_set",
-                        "set": "mrt_supports:soulweaver/link_stand-set",
-                        "bientity_action": {
-                            "type": "apoli:target_action",
-                            "action": {
-                                "type": "apoli:execute_command",
-                                "command": "kill @s"
-                            }
-                        }
-                    },
-                    {
-                        "type": "apoli:action_on_entity_set",
-                        "set": "mrt_supports:soulweaver/link_indicator-set",
-                        "bientity_action": {
-                            "type": "apoli:target_action",
-                            "action": {
-                                "type": "apoli:execute_command",
-                                "command": "kill @s"
-                            }
-                        }
+                        "type": "apoli:execute_command",
+                        "command": "function mrt_supports:soulweaver/selection/cleanup-owner"
                     },
                     {
                         "type": "apoli:change_resource",
@@ -119,18 +113,18 @@
                 "condition": {
                     "type": "apoli:or",
                     "conditions": [
-                                {
-                                    "type": "apoli:nbt",
-                                    "nbt": "{Tags:[\"Supports.Soulweaver.SoulFracture\"]}"
-                                },
-                                {
-                                    "type": "apoli:nbt",
-                                    "nbt": "{Tags:[\"Supports.Soulweaver.ShortFracture\"]}"
-                                },
-                                {
-                                    "type": "apoli:nbt",
-                                    "nbt": "{Tags:[\"Supports.Soulweaver.LongFracture\"]}"
-                                }
+                        {
+                            "type": "apoli:nbt",
+                            "nbt": "{Tags:[\"Supports.Soulweaver.SoulFracture\"]}"
+                        },
+                        {
+                            "type": "apoli:nbt",
+                            "nbt": "{Tags:[\"Supports.Soulweaver.ShortFracture\"]}"
+                        },
+                        {
+                            "type": "apoli:nbt",
+                            "nbt": "{Tags:[\"Supports.Soulweaver.LongFracture\"]}"
+                        }
                     ]
                 },
                 "if_action": {

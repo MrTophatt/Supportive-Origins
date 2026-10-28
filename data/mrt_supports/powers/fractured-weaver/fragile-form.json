@@ -7,5 +7,5 @@
         "operation": "addition",
         "value": -19.0
     },
-    "update_health": true
+    "update_health": false
 }
