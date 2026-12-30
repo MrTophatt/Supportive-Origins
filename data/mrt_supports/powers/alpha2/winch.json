@@ -1,6 +1,6 @@
 {
     "name": "Winch",
-    "description": "Fire a rope at a solid block. Once attached, jump to reel yourself in, sneak to pay out line, use movement keys to swing, or press the Winch key again to detach.",
+    "description": "Fire a rope at a solid block. Once attached, jump to reel yourself in, sneak to pay out line, use movement keys for small sideways adjustments, or press the Winch key again to detach.",
     "badges": [
         {
             "type": "origins:tooltip",
@@ -98,13 +98,14 @@
                                 "break_beyond": 70,
                                 "min_length": 2,
                                 "max_length": 64,
-                                "stiffness": 0.15,
-                                "radial_damping": 0.9,
-                                "spring_scaling": 0.5,
+                                "stiffness": 0.25,
+                                "radial_damping": 0.25,
+                                "spring_scaling": 1.0,
                                 "swing_boost": 1.0,
-                                "max_swing_speed": 0.6,
-                                "reel_step": 0.15,
-                                "slack_pull_rate": 2.0,
+                                "max_swing_speed": 0.15,
+                                "control_accel": 0.01,
+                                "reel_step": 0.10,
+                                "slack_pull_rate": 1.0,
                                 "constrain_from": true,
                                 "constrain_to": false
                             },

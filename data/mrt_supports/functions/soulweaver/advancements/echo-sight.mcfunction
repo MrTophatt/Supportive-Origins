@@ -17,4 +17,3 @@ execute if score @s SW.AdvEcho matches 5.. as @e[type=!minecraft:player,type=!#m
 
 execute if score $EchoCount SW.AdvCount matches 101.. run advancement grant @s only mrt_supports:soulweaver/seeing_double complete
 execute if score $EchoCount SW.AdvCount matches 0 run advancement grant @s only mrt_supports:soulweaver/where_is_everyone complete
-

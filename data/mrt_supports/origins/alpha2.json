@@ -4,7 +4,7 @@
 	"powers": [
 		"mrt_supports:alpha2/root",
 		"mrt_supports:alpha2/advancements/tracking",
-		"mrt_supports:alpha2/crafting",
+		"mrt_supports:alpha2/fabrication",
 		"mrt_supports:alpha2/storage",
 		"mrt_supports:alpha2/smelt",
 		"mrt_supports:alpha2/scan-ores",

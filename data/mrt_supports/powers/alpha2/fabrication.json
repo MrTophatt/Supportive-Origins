@@ -1,0 +1,351 @@
+{
+    "name": "Fabrication",
+    "description": "Have access to an internal array of workstations at all times.",
+    "badges": [
+        {
+            "type": "origins:tooltip",
+            "sprite": "origins:textures/gui/badge/isaacfanta/star.png",
+            "text": "Opening a workstation uses 3 energy"
+        },
+        {
+            "type": "origins:keybind",
+            "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+            "key": "key.origins.primary_active",
+            "text": "Open your fabrication menu using %s"
+        }
+    ],
+    "type": "apoli:active_self",
+    "key": {
+        "key": "key.origins.primary_active",
+        "continuous": false
+    },
+    "entity_action": {
+        "type": "apoli:radial_menu",
+        "entries": [
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:crafting_table"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "crafting_table"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:stonecutter"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "stonecutter"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:anvil"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "anvil"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:smithing_table"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "smithing_table"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:loom"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "loom"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:grindstone"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "grindstone"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            },
+            {
+                "button_width": 20,
+                "button_height": 20,
+                "item": {
+                    "id": "minecraft:cartography_table"
+                },
+                "entity_action": {
+                    "type": "apoli:if_else",
+                    "condition": {
+                        "type": "apoli:and",
+                        "conditions": [
+                            {
+                                "type": "apoli:food_level",
+                                "comparison": ">=",
+                                "compare_to": 3
+                            },
+                            {
+                                "type": "apoli:resource",
+                                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                                "comparison": "==",
+                                "compare_to": 0
+                            }
+                        ]
+                    },
+                    "if_action": {
+                        "type": "apoli:and",
+                        "actions": [
+                            {
+                                "type": "apoli:execute_command",
+                                "command": "function mrt_supports:alpha2/fabrication-effects"
+                            },
+                            {
+                                "type": "apoli:open_station",
+                                "station": "cartography_table"
+                            },
+                            {
+                                "type": "apoli:feed",
+                                "food": -3,
+                                "saturation": 0
+                            }
+                        ]
+                    }
+                }
+            }
+        ]
+    },
+    "condition": {
+        "type": "apoli:and",
+        "conditions": [
+            {
+                "type": "apoli:food_level",
+                "comparison": ">=",
+                "compare_to": 3
+            },
+            {
+                "type": "apoli:resource",
+                "resource": "mrt_supports:alpha2/battery/power-saving_low-power-state",
+                "comparison": "==",
+                "compare_to": 0
+            }
+        ]
+    }
+}
